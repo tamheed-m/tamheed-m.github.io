@@ -5742,7 +5742,7 @@ class Component extends DCLogic {
             m.QUESTIONNAIRES.forEach(def => {
               const answers = (d.answers && d.answers[def.id]) || {};
               const scores = m.computeScores(def, answers), result = m.summarize(def, scores);
-              incoming.push({ id: 'bw-' + id + '-' + def.id, src: 'bawsala', at, questionnaireId: def.id, name: String(d.name || '').trim(), className,
+              incoming.push({ id: 'bw-' + id + '-' + def.id, src: 'bawsala', test: d.test ? true : undefined, at, questionnaireId: def.id, name: String(d.name || '').trim(), className,
                 date: this.hijri(new Date(at)), scores, result, notes: m.interpret(def, scores, result) });
             });
           } catch (e) { bad++; }
@@ -5765,6 +5765,78 @@ class Component extends DCLogic {
     } catch (e) {
       this.bwUi({ fetching: false, msg: quiet ? '' : this.cloudErr(e.message) });
     } finally { this._bwBusy = false; }
+  }
+
+  // تشفير كما يفعل جوال الطالب تمامًا (مفتاح مؤقت + المفتاح العام للموجّه)
+  async bawsalaEncrypt(obj) {
+    const pub = await crypto.subtle.importKey('raw', this.unb64u(this.bawsalaState().pub), { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+    const eph = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveKey']);
+    const aes = await crypto.subtle.deriveKey({ name: 'ECDH', public: pub }, eph.privateKey, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aes, new TextEncoder().encode(JSON.stringify(obj)));
+    return { v: 1, at: Date.now(), epk: this.b64u(await crypto.subtle.exportKey('raw', eph.publicKey)), iv: this.b64u(iv), data: this.b64u(ct) };
+  }
+
+  // اختبار تحمّل: يرسل طلابًا وهميين بطريق الطالب نفسه (دون تسجيل دخول، وبرمز المدرسة) إلى السحابة الحقيقية، ثم يجلبهم
+  async bawsalaLoadTest(n) {
+    const b = this.bawsalaState(), m = this.state.qDefs, c = this.cloudState();
+    if (!m || !b.code || !b.pub || !this.cloudConnected() || this._bwTest) return;
+    if (!window.confirm('سيُرسَل ' + n + ' طالبًا تجريبيًا إلى سحابتك بالطريقة نفسها التي يرسل بها الطلاب، ثم تُجلب نتائجهم. يستغرق ذلك نحو دقيقة. تستطيع حذفهم كلهم بعدها بضغطة واحدة. متابعة؟')) return;
+    this._bwTest = true;
+    const first = ['محمد', 'عبدالله', 'فهد', 'سالم', 'خالد', 'سعد', 'ناصر', 'تركي', 'فيصل', 'ماجد', 'عمر', 'يوسف'];
+    const grades = ['أول ثانوي', 'ثاني ثانوي', 'ثالث ثانوي'];
+    const ids = (b.testIds || []).slice();
+    let sent = 0, failed = 0, lastErr = '';
+    const t0 = Date.now();
+    this.bwUi({ test: { phase: 'send', sent: 0, failed: 0, n }, msg: '' });
+    const one = async i => {
+      const lean = 0.2 + (i % 7) / 10;
+      const answers = {};
+      m.QUESTIONNAIRES.forEach(def => {
+        answers[def.id] = {};
+        def.categories.forEach((cat, ci) => cat.items.forEach((_, k) => { if (Math.random() < Math.min(0.9, lean + (ci === i % def.categories.length ? 0.35 : 0))) answers[def.id][cat.key + '-' + k] = true; }));
+      });
+      const body = { test: true, name: 'تجريبي ' + (i + 1) + ' ' + first[i % first.length] + ' ' + first[(i * 7 + 3) % first.length], grade: grades[i % 3], sec: String(1 + (i % 8)), code: b.code, answers };
+      try {
+        const payload = await this.bawsalaEncrypt(body);
+        const r = await fetch(c.dbUrl + '/surveys/' + c.uid + '/' + b.code + '.json', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        const j = await r.json().catch(() => null);
+        if (!r.ok || !j || !j.name) throw new Error((j && j.error) || ('HTTP ' + r.status));
+        ids.push(j.name); sent++;
+      } catch (e) { failed++; lastErr = e.message; }
+    };
+    for (let i = 0; i < n; i += 10) {
+      await Promise.all(Array.from({ length: Math.min(10, n - i) }, (_, k) => one(i + k)));
+      this.bwUi({ test: { phase: 'send', sent, failed, n } });
+    }
+    this.setBawsala({ testIds: ids });
+    const sendSec = (Date.now() - t0) / 1000;
+    this.bwUi({ test: { phase: 'fetch', sent, failed, n } });
+    const t1 = Date.now();
+    await this.bawsalaFetch(true);
+    const fetchSec = (Date.now() - t1) / 1000;
+    const got = new Set((this.state.surveyRecords || []).filter(r => r.test).map(r => r.name)).size;
+    this._bwTest = false;
+    this.bwUi({ test: { phase: 'done', sent, failed, n, got, sendSec, fetchSec, lastErr } });
+  }
+
+  // حذف الطلاب التجريبيين: من السحابة بطلب واحد، ومن سجل الاستبانات
+  async bawsalaClearTest() {
+    const b = this.bawsalaState(), c = this.cloudState();
+    if (!window.confirm('حذف كل الطلاب التجريبيين من السحابة ومن سجل الاستبانات؟ لا يُمس الطلاب الحقيقيون.')) return;
+    this.bwUi({ busy: true });
+    try {
+      const ids = b.testIds || [];
+      if (ids.length && this.cloudConnected()) {
+        const patch = {};
+        ids.forEach(id => { patch[id] = null; });
+        await this.cloudRoot('surveys/' + c.uid + '/' + b.code, 'PATCH', patch);
+      }
+      this.persistSurveys((this.state.surveyRecords || []).filter(r => !r.test));
+      const left = new Set((this.state.surveyRecords || []).filter(r => r.src === 'bawsala' && !r.test).map(r => this.normName(r.name) + '|' + r.className)).size;
+      this.setBawsala({ testIds: [], count: left });
+      this.bwUi({ busy: false, test: null, msg: '' });
+    } catch (e) { this.bwUi({ busy: false, msg: this.cloudErr(e.message) }); }
   }
 
   async bawsalaClearCloud() {
@@ -5849,6 +5921,19 @@ class Component extends DCLogic {
         R('button', { type: 'button', 'data-bw-fetch': '1', disabled: !!u.fetching, style: btn('#15445a', '#fff'), onClick: () => this.bawsalaFetch(false) }, u.fetching ? 'جارٍ الجلب…' : 'تحديث النتائج'),
         R('button', { type: 'button', 'data-bw-excel': '1', style: btn('#fff', '#05623c', '#05623c'), onClick: () => this.bawsalaExcel() }, 'تصدير Excel'),
         R('button', { type: 'button', style: btn('#fff', '#8a2325', '#ecc5c5'), onClick: () => this.bawsalaClearCloud() }, 'حذف الردود من السحابة')));
+      const t = u.test, tn = (b.testIds || []).length;
+      parts.push(R('div', { key: 'test', 'data-bw-test': t ? t.phase : 'idle', style: { background: '#f6f9fa', border: '1px dashed #cfd8db', borderRadius: 14, padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: 8 } },
+        R('b', { style: { fontSize: 13.5, color: ink } }, '🧪 اختبار المنصة قبل إرسال الرابط للطلاب'),
+        R('span', { style: { fontSize: 12.5, color: '#5c686d', lineHeight: 1.8 } }, 'يرسل طلابًا وهميين (أسماؤهم تبدأ بكلمة «تجريبي») بالطريقة نفسها التي يرسل بها الطلاب من جوالاتهم، إلى سحابتك الحقيقية، ثم يجلب نتائجهم هنا. وبعد التأكد احذفهم بضغطة واحدة.'),
+        t && t.phase !== 'done' ? R('div', { style: { display: 'flex', flexDirection: 'column', gap: 6 } },
+          R('div', { style: { height: 8, borderRadius: 99, background: '#e3eaec', overflow: 'hidden' } }, R('div', { style: { width: Math.round(((t.sent + t.failed) / t.n) * 100) + '%', height: '100%', background: '#05623c' } })),
+          R('span', { 'data-bw-test-progress': '1', style: { fontSize: 12.5, fontWeight: 700, color: '#05623c' } }, t.phase === 'send' ? 'جارٍ الإرسال: ' + t.sent + ' من ' + t.n + (t.failed ? ' — تعذّر ' + t.failed : '') : 'تم الإرسال، جارٍ جلب النتائج…')) : null,
+        t && t.phase === 'done' ? R('div', { 'data-bw-test-result': t.failed || t.got < t.sent ? 'fail' : 'ok', style: { fontSize: 13, lineHeight: 1.9, fontWeight: 700, color: t.failed || t.got < t.sent ? '#8a2325' : '#05623c' } },
+          (t.failed || t.got < t.sent ? '⚠ ' : '✅ ') + 'أُرسل ' + t.sent + ' من ' + t.n + ' طالبًا في ' + Math.round(t.sendSec) + ' ثانية، وجُلبت نتائج ' + t.got + ' طالبًا في ' + (Math.round(t.fetchSec * 10) / 10) + ' ثانية.' +
+          (t.failed ? ' تعذّر إرسال ' + t.failed + ' (' + this.cloudErr(t.lastErr) + ').' : ' المنصة جاهزة لطلابك.')) : null,
+        R('div', { style: { display: 'flex', gap: 8, flexWrap: 'wrap' } },
+          R('button', { type: 'button', 'data-bw-loadtest': '1', disabled: !!(t && t.phase !== 'done'), style: btn('#fff', ink, ink), onClick: () => this.bawsalaLoadTest(300) }, 'إرسال 300 طالب تجريبي'),
+          tn || (this.state.surveyRecords || []).some(r => r.test) ? R('button', { type: 'button', 'data-bw-cleartest': '1', style: btn('#fff', '#8a2325', '#ecc5c5'), onClick: () => this.bawsalaClearTest() }, 'حذف الطلاب التجريبيين' + (tn ? ' (' + tn + ')' : '')) : null)));
     }
     if (u.msg) parts.push(R('div', { key: 'm', role: 'alert', style: { color: '#8a2325', fontSize: 13, fontWeight: 700, lineHeight: 1.8 } }, u.msg));
     return wrap(parts);
