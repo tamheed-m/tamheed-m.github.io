@@ -2846,6 +2846,7 @@ input:focus,select:focus,textarea:focus{border-color:#69cee3;box-shadow:0 0 0 3p
                       <div style="height:0;border-top:2px solid #15445a;border-bottom:1px solid #15445a;padding-top:2px"></div>
 
                       <div style="display:flex;flex-direction:column;align-items:center;gap:2px">
+                        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2244%22%20fill%3D%22none%22%20stroke%3D%22%2315445A%22%20stroke-width%3D%225%22%20opacity%3D%22.35%22/%3E%3Cpath%20d%3D%22M60%208%20L68%2052%20L112%2060%20L68%2068%20L60%20112%20L52%2068%20L8%2060%20L52%2052%20Z%22%20fill%3D%22%2315445A%22/%3E%3Cpath%20d%3D%22M60%208%20L68%2052%20L60%2060%20L52%2052%20Z%22%20fill%3D%22%230DA9A6%22/%3E%3Cpath%20d%3D%22M60%2060%20L68%2052%20L112%2060%20Z%22%20fill%3D%22%2305623C%22%20opacity%3D%22.85%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%226%22%20fill%3D%22%23ffffff%22/%3E%3C/svg%3E" alt="" width="30" height="30" style="width:30px;height:30px">
                         <div style="font-size:20px;font-weight:700;color:#15445a">{{ reportPageTitle }}</div>
                         <div style="font-size:13px;color:#5c686d">{{ reportPageSub }}</div>
                       </div>
@@ -5877,13 +5878,14 @@ class Component extends DCLogic {
   }
 
   bawsalaPanel() {
+    const BAWSALA_MARK = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2244%22%20fill%3D%22none%22%20stroke%3D%22%2315445A%22%20stroke-width%3D%225%22%20opacity%3D%22.35%22/%3E%3Cpath%20d%3D%22M60%208%20L68%2052%20L112%2060%20L68%2068%20L60%20112%20L52%2068%20L8%2060%20L52%2052%20Z%22%20fill%3D%22%2315445A%22/%3E%3Cpath%20d%3D%22M60%208%20L68%2052%20L60%2060%20L52%2052%20Z%22%20fill%3D%22%230DA9A6%22/%3E%3Cpath%20d%3D%22M60%2060%20L68%2052%20L112%2060%20Z%22%20fill%3D%22%2305623C%22%20opacity%3D%22.85%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%226%22%20fill%3D%22%23ffffff%22/%3E%3C/svg%3E';
     const R = React.createElement, ink = '#15445a', b = this.bawsalaState(), u = this.state.bwUi || {};
     const btn = (bg, fg, bd) => ({ background: bg, color: fg, border: bd ? '1px solid ' + bd : 'none', borderRadius: 99, minHeight: 40, padding: '0 16px', fontSize: 12.5, fontWeight: 700, fontFamily: 'inherit', cursor: 'pointer' });
     const input = { background: '#fff', border: '1px solid #d5d5d5', borderRadius: 12, padding: '9px 12px', fontSize: 14, fontFamily: 'inherit', color: '#22333a', boxSizing: 'border-box' };
     const wrap = kids => R('div', { 'data-bawsala': '1', style: { background: '#fff', boxShadow: '0 6px 20px rgba(0,56,69,.10)', borderRadius: 20, padding: 18, display: 'flex', flexDirection: 'column', gap: 12 } }, kids);
     const head = R('div', { key: 'h', style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' } },
       R('div', { style: { display: 'flex', flexDirection: 'column', gap: 2 } },
-        R('b', { style: { fontSize: 15.5, color: ink } }, '🔗 رابط خارجي للطلاب'),
+        R('b', { style: { fontSize: 15.5, color: ink, display: 'flex', alignItems: 'center', gap: 8 } }, R('img', { src: BAWSALA_MARK, alt: '', width: 24, height: 24, style: { width: 24, height: 24, flex: '0 0 auto' } }), 'رابط خارجي للطلاب'),
         R('span', { style: { fontSize: 12.5, color: '#5c686d', lineHeight: 1.8 } }, 'يجيب الطالب من جواله، وتصلك نتيجته هنا مشفّرة.' + (b.code && b.count ? ' وصلت نتائج ' + b.count + ' طالبًا.' : ''))),
       R('button', { type: 'button', 'data-bw-toggle': '1', style: btn(u.open ? '#fff' : ink, u.open ? ink : '#fff', u.open ? ink : ''), onClick: () => this.bwUi({ open: !u.open }) }, u.open ? 'إخفاء' : (b.code ? 'عرض الرابط والنتائج' : 'إعداد الرابط')));
     if (!u.open) return wrap([head]);
