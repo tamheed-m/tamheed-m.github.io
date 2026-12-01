@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#15445a">
 <title>بوصلة التخصص</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2244%22%20fill%3D%22none%22%20stroke%3D%22%2315445A%22%20stroke-width%3D%225%22%20opacity%3D%22.35%22/%3E%3Cpath%20d%3D%22M60%208%20L68%2052%20L112%2060%20L68%2068%20L60%20112%20L52%2068%20L8%2060%20L52%2052%20Z%22%20fill%3D%22%2315445A%22/%3E%3Cpath%20d%3D%22M60%208%20L68%2052%20L60%2060%20L52%2052%20Z%22%20fill%3D%22%230DA9A6%22/%3E%3Cpath%20d%3D%22M60%2060%20L68%2052%20L112%2060%20Z%22%20fill%3D%22%2305623C%22%20opacity%3D%22.85%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%226%22%20fill%3D%22%23ffffff%22/%3E%3C/svg%3E">
 <style>
 /*FONTS*/
 :root{--ink:#15445a;--teal:#0da9a6;--green:#05623c;--muted:#5c686d;--line:#e0e6e9;--bg:#f3f6f7;--card:#fff;--warn:#8a2325}
@@ -15,6 +16,8 @@ body{min-height:100vh;padding:0 16px 40px}
 header{max-width:640px;margin:0 auto;padding:22px 0 14px;display:flex;flex-direction:column;gap:2px}
 header .k{font-size:12.5px;font-weight:700;color:var(--teal)}
 header h1{margin:0;font-size:26px;color:var(--ink)}
+header .ttl{display:flex;align-items:center;gap:10px}
+header .ttl svg{width:44px;height:44px;flex:0 0 auto}
 header .s{font-size:13px;color:var(--muted)}
 main{max-width:640px;margin:0 auto}
 .card{background:var(--card);border-radius:20px;box-shadow:0 6px 20px rgba(0,56,69,.10);padding:20px;display:flex;flex-direction:column;gap:14px}
@@ -49,7 +52,7 @@ footer{max-width:640px;margin:18px auto 0;font-size:11.5px;color:#8a979c;text-al
 <body>
 <header>
   <span class="k" id="school">منصة تمهيد</span>
-  <h1>بوصلة التخصص</h1>
+  <div class="ttl"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="none" stroke="#15445A" stroke-width="5" opacity=".35"/><path d="M60 8 L68 52 L112 60 L68 68 L60 112 L52 68 L8 60 L52 52 Z" fill="#15445A"/><path d="M60 8 L68 52 L60 60 L52 52 Z" fill="#0DA9A6"/><path d="M60 60 L68 52 L112 60 Z" fill="#05623C" opacity=".85"/><circle cx="60" cy="60" r="6" fill="#f3f6f7"/></svg><h1>بوصلة التخصص</h1></div>
   <span class="s">اكتشف ميولك ومهاراتك قبل اختيار تخصصك</span>
 </header>
 <main id="app"></main>
@@ -57,6 +60,7 @@ footer{max-width:640px;margin:18px auto 0;font-size:11.5px;color:#8a979c;text-al
 <script>
 /*QUESTIONNAIRES*/
 </script>
+<script src="plus.js"></script>
 <script>
 (function () {
   'use strict';
@@ -76,6 +80,7 @@ footer{max-width:640px;margin:18px auto 0;font-size:11.5px;color:#8a979c;text-al
     if (cfg && !(cfg.k && cfg.d && cfg.o && cfg.p)) cfg = null;
   } catch (e) { cfg = null; }
   if (cfg && cfg.s) document.getElementById('school').textContent = cfg.s;
+  if (cfg && cfg.s && window.BawsalaPlus) window.BawsalaPlus.header(cfg.s);
 
   var KEY = 'bawsala.v1.' + (cfg ? cfg.o : 'x');
   var st = { step: 'code', code: '', name: '', grade: '', sec: '', q: 0, c: 0, answers: {}, err: '', busy: false };
@@ -133,7 +138,8 @@ footer{max-width:640px;margin:18px auto 0;font-size:11.5px;color:#8a979c;text-al
         '<p style="text-align:center">شكرًا ' + esc((st.name || '').split(' ')[0]) + '. هذا ملخص مبسّط لنتائجك:</p>' +
         r.map(function (x) { return '<div class="res"><b>' + esc(x.title) + '</b>' + (x.tags ? '<div>' + x.tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div>' : '') + (x.text ? '<p>' + esc(x.text) + '</p>' : '') + '</div>'; }).join('') +
         '<div class="note">هذه نتائج استرشادية غير مقنّنة، وليست حكمًا نهائيًا عليك أو على تخصصك. سيناقشها معك الموجّه الطلابي في جلسة لتختار عن وعي.</div>' +
-        '<button class="btn sec" id="new">إنهاء</button></div>';
+        '<button class="btn sec" id="new">إنهاء</button></div>' +
+        (window.BawsalaPlus ? window.BawsalaPlus.doneHtml(r) : '');
     }
     app.innerHTML = h;
     bind();
@@ -197,7 +203,7 @@ footer{max-width:640px;margin:18px auto 0;font-size:11.5px;color:#8a979c;text-al
       var tags = null;
       if (res.type === 'topN' && res.code) tags = res.code.split('').map(function (k) { var c = T.catByKey(q, k); return c ? c.name : k; });
       else if (res.band) tags = [res.band.label];
-      return { title: q.title.replace(/^استبانة\s*/, ''), tags: tags, text: text };
+      return { title: q.title.replace(/^استبانة\s*/, ''), tags: tags, text: text, code: res.type === 'topN' ? (res.code || '') : '' };
     });
   }
 
