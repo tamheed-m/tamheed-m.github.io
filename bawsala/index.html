@@ -48,6 +48,86 @@ input:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
 .tag{display:inline-block;background:#e9f6f7;color:var(--ink);border-radius:99px;padding:3px 12px;font-size:13.5px;font-weight:700;margin:2px 0 2px 6px}
 .ok{font-size:44px;text-align:center}
 footer{max-width:640px;margin:18px auto 0;font-size:11.5px;color:#8a979c;text-align:center;line-height:1.8}
+/* ===== نتيجة الطالب: صفحات ملوّنة ===== */
+body.rz-on{overflow:hidden}
+.rz{position:fixed;inset:0;z-index:50;background:#0F2A36;color:#22333a}
+.rz svg{direction:ltr}.rz svg text{font-family:"Thmanyah Sans",Tahoma,sans-serif}
+.rz .pg{position:absolute;inset:0;overflow-y:auto;padding:34px 16px 92px;display:flex;flex-direction:column;opacity:0;transform:translateX(-40px);pointer-events:none;transition:opacity .35s,transform .35s}
+.rz .pg.past{transform:translateX(40px)}
+.rz .pg.on{opacity:1;transform:none;pointer-events:auto}
+.rz .deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rz .in{position:relative;max-width:560px;width:100%;margin:auto;display:flex;flex-direction:column;gap:16px}
+.rz .dark .in{text-align:center;color:#F6F8F8}
+.rz .dark .k{font-size:12.5px;font-weight:700;color:#7FC8C2}
+.rz .dark h1{margin:0;font-size:30px;line-height:1.3;color:#fff}
+.rz .dark .sub{color:#C9DDDF;font-size:14px}
+.rz .dark .tip{color:#9FC3C8;font-size:13px;line-height:1.8}
+.rz .compass{width:190px;height:190px;margin:4px auto;display:block}
+.rz .needle{transform-origin:100px 100px;animation:rzspin 1.8s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes rzspin{from{transform:rotate(-300deg)}}
+.rz .gn{animation:rzsweep 1.4s .2s cubic-bezier(.2,.9,.25,1.2) both}
+@keyframes rzsweep{from{transform:rotate(-80deg)}}
+.rz .code{display:flex;justify-content:center;gap:10px}
+.rz .code .l{width:76px;border-radius:18px;padding:8px 0 7px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff}
+.rz .code .l b{font-size:30px;line-height:1;font-family:Tahoma,sans-serif}
+.rz .code .l span{font-size:12px;font-weight:700}
+.rz .sh{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.rz .sh .ic{width:48px;height:48px;border-radius:16px;background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center}
+.rz .sh h2{color:#fff;font-size:30px;line-height:1.25;margin:0}
+.rz .sh small{color:rgba(255,255,255,.88);font-size:14px;font-weight:700}
+.rz .plate{background:#fff;border-radius:30px;padding:18px 16px;display:flex;flex-direction:column;gap:14px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.rz .center{text-align:center}
+.rz .pill{display:inline-block;border-radius:99px;padding:4px 14px;font-size:13.5px;font-weight:700}
+.rz .big{font-size:15px;font-weight:700;color:var(--ink)}
+.rz .axes{display:flex;flex-direction:column;gap:7px}
+.rz .ax{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.rz .ax.w{color:#B55A2E}
+.rz .dots{display:flex;gap:5px}.rz .dots i{width:22px;height:10px;border-radius:5px;background:#E6EDEF}.rz .dots i.on{background:#0DA9A6}.rz .ax.w .dots i.on{background:#E8875B}
+.rz .next{display:flex;gap:12px;align-items:flex-start;background:#FFF4EE;border:1.5px dashed #F0B697;border-radius:18px;padding:12px 14px}
+.rz .next .ico{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:#E8875B;display:flex;align-items:center;justify-content:center}
+.rz .next b{color:#9A4A24;font-size:13.5px;display:block}
+.rz .next p{font-size:14px}
+.rz .badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rz .badge{border-radius:20px;padding:12px 6px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;position:relative}
+.rz .badge .rk{position:absolute;top:6px;right:8px;font-size:11px;font-weight:700;background:rgba(255,255,255,.25);border-radius:99px;padding:1px 7px}
+.rz .badge svg{width:44px;height:44px}
+.rz .badge b{font-size:15px}.rz .badge span{font-size:11.5px;opacity:.92;line-height:1.5}
+.rz .hexsm svg{width:100%;max-width:260px;display:block;margin:0 auto}
+.rz .chips{display:flex;flex-wrap:wrap;gap:6px}
+.rz .chip{background:#EEF6F7;color:var(--ink);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700}
+.rz .rings{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.rz .ring{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.rz .ring svg{width:100%;max-width:62px;height:auto}
+.rz .ring span{font-size:11.5px;font-weight:700;color:var(--ink);line-height:1.35}
+.rz .ring.weak span{color:#B55A2E}
+.rz .ring small{font-size:11px;color:var(--muted)}
+.rz .grow{stroke-dasharray:0 999;animation:rzgrow 1.2s .3s ease-out forwards}
+@keyframes rzgrow{to{stroke-dasharray:var(--d) 999}}
+.rz .fill{transform-origin:center;animation:rzfill 1s .2s ease-out both}
+@keyframes rzfill{from{transform:scale(0);opacity:0}}
+.rz .fr{border:1.5px solid #E6EDEF;border-radius:18px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.rz .fh{display:flex;justify-content:space-between;align-items:center;gap:8px}.rz .fh b{color:var(--ink);font-size:14.5px}.rz .fh .pill{white-space:nowrap;flex:0 0 auto}
+.rz .fs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.rz .fs>div{display:flex;flex-direction:column;align-items:center}
+.rz .fs svg{width:34px;height:34px}.rz .fs .ico{font-size:20px;line-height:34px;height:34px;color:#7A5BA6}
+.rz .fs b{color:var(--ink);font-size:16px}.rz .fs small{color:var(--muted);font-size:11.5px}
+.rz .stp{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.rz .stp li{display:flex;gap:10px;align-items:flex-start}
+.rz .stp li span{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.rz .stp p{font-size:14px;line-height:1.75}
+.rz .note{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px solid var(--line)}
+.rz .more{border:1.5px solid #E6EDEF;border-radius:16px;padding:10px 12px}
+.rz .more summary{font-weight:700;color:var(--ink);cursor:pointer;font-size:14px}
+.rz .more .bp-card{margin-top:8px}
+.rz .hint2{font-size:12.5px;color:var(--muted);line-height:1.8}
+.rz .fin{background:var(--green);color:#fff;border:0}
+.rz .topbar{position:absolute;top:12px;left:16px;right:16px;display:flex;gap:4px;z-index:5;max-width:560px;margin:0 auto}
+.rz .topbar i{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.3);cursor:pointer}.rz .topbar i.f{background:#fff}
+.rz .pnav{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));z-index:5}
+.rz .pb{font:inherit;font-weight:700;font-size:15px;border-radius:99px;min-height:46px;padding:0 22px;border:1px solid #fff;background:rgba(255,255,255,.15);color:#fff;cursor:pointer}
+.rz .pb.nx{background:#fff;color:#0F2A36;min-width:130px}
+.rz #pc{font-size:13px;font-weight:700;color:#fff}
+@media (prefers-reduced-motion:reduce){.rz .pg,.rz .needle,.rz .gn,.rz .grow,.rz .fill{animation:none!important;transition:none!important}.rz .grow{stroke-dasharray:var(--d) 999}}
 </style>
 </head>
 <body>
@@ -459,9 +539,13 @@ window.TAMHEED_Q = { QUESTIONNAIRES: QUESTIONNAIRES, catByKey: catByKey, maxTota
     } else if (st.step === 'send') {
       h = '<div class="card"><h2>' + (st.busy ? 'جارٍ إرسال إجاباتك…' : 'لم تُرسل إجاباتك بعد') + '</h2>' +
         (st.err ? '<div class="err" role="alert">' + esc(st.err) + '</div><p class="hint">إجاباتك محفوظة في جوالك، ولن تضيع. تأكد من الاتصال بالإنترنت ثم اضغط إعادة الإرسال.</p><button class="btn" id="retry">إعادة الإرسال</button>' : '<div class="bar"><i style="width:70%"></i></div>') + '</div>';
+    } else if (st.step === 'done' && hasViz(st.result)) {
+      app.innerHTML = '';
+      showViz(st.result, st.name);
+      return;
     } else if (st.step === 'done') {
       var r = st.result || [];
-      h = '<div class="card"><div class="ok">✅</div><h2 style="text-align:center">وصلت إجاباتك إلى الموجّه الطلابي</h2>' +
+      h ='<div class="card"><div class="ok">✅</div><h2 style="text-align:center">وصلت إجاباتك إلى الموجّه الطلابي</h2>' +
         '<p style="text-align:center">شكرًا ' + esc((st.name || '').split(' ')[0]) + '. هذا ملخص مبسّط لنتائجك:</p>' +
         r.map(function (x) { return '<div class="res"><b>' + esc(x.title) + '</b>' + (x.tags ? '<div>' + x.tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div>' : '') + (x.text ? '<p>' + esc(x.text) + '</p>' : '') + '</div>'; }).join('') +
         '<div class="note">هذه نتائج استرشادية غير مقنّنة، وليست حكمًا نهائيًا عليك أو على تخصصك. سيناقشها معك الموجّه الطلابي في جلسة لتختار عن وعي.</div>' +
@@ -509,6 +593,155 @@ window.TAMHEED_Q = { QUESTIONNAIRES: QUESTIONNAIRES, catByKey: catByKey, maxTota
     var nw = document.getElementById('new'); if (nw) nw.onclick = function () { clearAll(); st = { step: 'code', code: '', name: '', grade: '', sec: '', q: 0, c: 0, answers: {}, err: '', busy: false }; render(); };
   }
 
+  // ================= نتيجة الطالب: ست صفحات ملوّنة =================
+  var HC = {
+    R: { c: '#3E7CB1', d: 'يحب العمل بيديه', i: '<path d="M30 8a10 10 0 0 0-9 14L8 35l5 5 13-13a10 10 0 0 0 14-9l-6 6-6-2-2-6z" fill="#fff"/>' },
+    I: { c: '#0DA9A6', d: 'يحب الفهم والتحليل', i: '<circle cx="20" cy="18" r="10" fill="none" stroke="#fff" stroke-width="4"/><path d="M27 25l11 11" stroke="#fff" stroke-width="5" stroke-linecap="round"/>' },
+    A: { c: '#7A5BA6', d: 'يحب الإبداع والتعبير', i: '<path d="M36 6L18 26l4 4L40 10z" fill="#fff"/><path d="M16 28c-6 0-8 5-8 10 4-2 10-1 12-6z" fill="#fff"/>' },
+    S: { c: '#0E9F6E', d: 'يحب مساعدة الناس', i: '<path d="M24 38S8 28 8 17a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 11-16 21-16 21z" fill="#fff"/>' },
+    E: { c: '#C9A96B', d: 'يحب القيادة والمبادرة', i: '<path d="M12 6v34" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M14 8h22l-6 8 6 8H14z" fill="#fff"/>' },
+    C: { c: '#15445A', d: 'يحب التنظيم والدقة', i: '<rect x="9" y="8" width="30" height="32" rx="4" fill="#fff"/><path d="M15 18h18M15 25h18M15 32h11" stroke="#15445A" stroke-width="3" stroke-linecap="round"/>' }
+  };
+  var HO = ['R', 'I', 'A', 'S', 'E', 'C'];
+  function hasViz(r) {
+    if (!r || !r.length) return false;
+    var ids = {}; r.forEach(function (x) { if (x && x.viz) ids[x.viz.id] = x.viz; });
+    return !!(ids['career-readiness'] && ids['riasec'] && ids['soft-skills'] && ids['riasec'].code);
+  }
+  function vz(r, id) { for (var i = 0; i < r.length; i++) if (r[i].viz && r[i].viz.id === id) return r[i].viz; return null; }
+  function pt(cx, cy, rr, deg) { var a = (deg - 90) * Math.PI / 180; return [+(cx + rr * Math.cos(a)).toFixed(1), +(cy + rr * Math.sin(a)).toFixed(1)]; }
+  function poly(ps) { return ps.map(function (p) { return p[0] + ',' + p[1]; }).join(' '); }
+  function n(x) { return Number(x) || 0; }
+  var QH = Q.filter(function (q) { return q.id === 'riasec'; })[0];
+  function hname(k) { var c = QH && T.catByKey(QH, k); return c ? c.name : k; }
+
+  function vCompass(code) {
+    var ang = HO.indexOf(code[0]) * 60, s = '<svg class="compass" viewBox="0 0 200 200" aria-hidden="true">';
+    s += '<circle cx="100" cy="100" r="92" fill="none" stroke="#7FC8C2" stroke-opacity=".25" stroke-width="2"/>';
+    for (var d = 0; d < 360; d += 10) { var a = pt(100, 100, 92, d), b = pt(100, 100, d % 30 ? 86 : 80, d); s += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="#7FC8C2" stroke-opacity=".5" stroke-width="2"/>'; }
+    HO.forEach(function (k, i) {
+      var p = pt(100, 100, 66, i * 60), on = code.indexOf(k) >= 0;
+      s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="13" fill="' + (on ? HC[k].c : '#1F4D61') + '" stroke="' + (k === code[0] ? '#fff' : 'none') + '" stroke-width="2.5"/><text x="' + p[0] + '" y="' + (p[1] + 5) + '" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" style="font-family:Tahoma">' + k + '</text>';
+    });
+    return s + '<g class="needle" style="transform:rotate(' + ang + 'deg)"><path d="M100 30 L110 100 L100 108 L90 100 Z" fill="#0DA9A6"/><path d="M100 170 L110 100 L100 92 L90 100 Z" fill="#F6F8F8"/></g><circle cx="100" cy="100" r="7" fill="#0F2A36" stroke="#F6F8F8" stroke-width="3"/></svg>';
+  }
+  function vShapes() {
+    return '<svg class="deco" viewBox="0 0 390 844" preserveAspectRatio="none" aria-hidden="true"><circle cx="34" cy="90" r="14" fill="#0DA9A6" opacity=".55"/><rect x="330" y="60" width="20" height="20" rx="3" fill="#C9A96B" opacity=".6" transform="rotate(45 340 70)"/>' +
+      '<path d="M350 560l14 24h-28z" fill="#7A5BA6" opacity=".55"/><circle cx="356" cy="300" r="6" fill="#F6F8F8" opacity=".5"/><path d="M30 520l12 20H18z" fill="#3E7CB1" opacity=".6"/><circle cx="60" cy="680" r="8" fill="#0E9F6E" opacity=".6"/><rect x="40" y="260" width="10" height="10" fill="#E8875B" opacity=".6" transform="rotate(20 45 265)"/></svg>';
+  }
+  function vDeco(i) {
+    var r = function (a) { return Math.sin(i * 7.3 + a) * 0.5 + 0.5; };
+    return '<svg class="deco" viewBox="0 0 390 844" preserveAspectRatio="none" aria-hidden="true"><circle cx="' + (40 + r(1) * 60).toFixed(0) + '" cy="' + (90 + r(2) * 40).toFixed(0) + '" r="70" fill="#fff" opacity=".10"/><circle cx="' + (330 + r(3) * 40).toFixed(0) + '" cy="' + (700 + r(4) * 80).toFixed(0) + '" r="110" fill="#fff" opacity=".08"/>' +
+      '<path d="M340 70l26 45h-52z" fill="#fff" opacity=".16"/><rect x="20" y="760" width="26" height="26" fill="#fff" opacity=".18" transform="rotate(35 33 773)"/><circle cx="360" cy="420" r="7" fill="#fff" opacity=".35"/><circle cx="28" cy="520" r="5" fill="#fff" opacity=".35"/></svg>';
+  }
+  function vGauge(score, max) {
+    var cx = 150, cy = 135, rr = 105, s = '<svg viewBox="0 0 300 215" style="width:100%;max-width:320px;display:block;margin:0 auto" role="img" aria-label="' + score + ' من ' + max + '">';
+    function arc(a0, a1, col) { var p0 = pt(cx, cy, rr, -90 + a0 * 180 / max), p1 = pt(cx, cy, rr, -90 + a1 * 180 / max); return '<path d="M' + p0 + ' A' + rr + ' ' + rr + ' 0 0 1 ' + p1 + '" fill="none" stroke="' + col + '" stroke-width="22"/>'; }
+    s += arc(0, 8.6, '#F3C5AE') + arc(8.6, 14.6, '#EAD9B4') + arc(14.6, 20, '#A9DCC2');
+    [['منخفضة', 4.3, '#B55A2E'], ['متوسطة', 11.6, '#8B6E2E'], ['عالية', 17.3, '#05623C']].forEach(function (l) { var p = pt(cx, cy, rr + 26, -90 + l[1] * 180 / max); s += '<text direction="rtl" x="' + p[0] + '" y="' + (p[1] + 4) + '" text-anchor="middle" font-size="12" font-weight="700" fill="' + l[2] + '">' + l[0] + '</text>'; });
+    var tip = pt(cx, cy, rr - 30, -90 + Math.min(score, max) * 180 / max);
+    s += '<g class="gn" style="transform-origin:' + cx + 'px ' + cy + 'px"><line x1="' + cx + '" y1="' + cy + '" x2="' + tip[0] + '" y2="' + tip[1] + '" stroke="#15445A" stroke-width="6" stroke-linecap="round"/></g><circle cx="' + cx + '" cy="' + cy + '" r="12" fill="#15445A"/>';
+    return s + '<text x="' + cx + '" y="' + (cy + 56) + '" text-anchor="middle" font-size="38" font-weight="700" fill="#15445A">' + score + '<tspan font-size="18" fill="#5c686d"> / ' + max + '</tspan></text></svg>';
+  }
+  function vHex(sc, code) {
+    var cx = 170, cy = 172, R = 96, max = 6, s = '<svg viewBox="0 0 340 350" aria-hidden="true"><defs><linearGradient id="rzhg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0DA9A6" stop-opacity=".55"/><stop offset="1" stop-color="#3E7CB1" stop-opacity=".45"/></linearGradient></defs>';
+    for (var lv = 2; lv <= max; lv += 2) s += '<polygon points="' + poly(HO.map(function (k, i) { return pt(cx, cy, R * lv / max, i * 60); })) + '" fill="none" stroke="#DCE6E8" stroke-width="1.2"/>';
+    HO.forEach(function (k, i) { var p = pt(cx, cy, R, i * 60); s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0] + '" y2="' + p[1] + '" stroke="#E6EDEF"/>'; });
+    s += '<polygon class="fill" points="' + poly(HO.map(function (k, i) { return pt(cx, cy, R * Math.max(n(sc[k]), .3) / max, i * 60); })) + '" fill="url(#rzhg)" stroke="#15445A" stroke-width="2.5" stroke-linejoin="round"/>';
+    HO.forEach(function (k, i) {
+      var p = pt(cx, cy, R + 24, i * 60), rk = code.indexOf(k), on = rk >= 0, ly = p[1] + (i === 0 ? -28 : (i === 3 ? 36 : 30));
+      s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (on ? 21 : 16) + '" fill="' + (on ? HC[k].c : '#EEF3F4') + '"/><text x="' + p[0] + '" y="' + (p[1] + 5) + '" text-anchor="middle" font-size="' + (on ? 16 : 13) + '" font-weight="700" fill="' + (on ? '#fff' : '#7d8b90') + '" style="font-family:Tahoma">' + k + '</text>';
+      s += '<text direction="rtl" x="' + p[0] + '" y="' + ly + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + (on ? HC[k].c : '#8a979c') + '">' + esc(hname(k)) + (on ? ' · ' + (rk + 1) : '') + '</text>';
+    });
+    return s + '</svg>';
+  }
+  var RICON = ['<path d="M14 18h20a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H22l-6 5v-5h-2a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4z" fill="C"/>',
+    '<circle cx="18" cy="20" r="5" fill="C"/><circle cx="30" cy="20" r="5" fill="C"/><path d="M9 34c0-6 4-9 9-9s9 3 9 9zM21 34c0-6 4-9 9-9s9 3 9 9z" fill="C"/>',
+    '<path d="M24 10a10 10 0 0 0-6 18v4h12v-4a10 10 0 0 0-6-18z" fill="C"/><rect x="19" y="34" width="10" height="4" rx="2" fill="C"/>',
+    '<path d="M24 9l4 9 10 1-7.5 6.5L33 35l-9-5-9 5 2.5-9.5L10 19l10-1z" fill="C"/>',
+    '<circle cx="24" cy="24" r="13" fill="none" stroke="C" stroke-width="4"/><path d="M24 16v8l6 4" stroke="C" stroke-width="4" stroke-linecap="round" fill="none"/>'];
+  function vRings(v) {
+    return '<div class="rings">' + v.axes.map(function (a, i) {
+      var w = a[0] === v.weak, col = w ? '#E8875B' : '#05623C', d = (2 * Math.PI * 28 * n(a[2]) / n(a[3] || 4)).toFixed(1);
+      return '<div class="ring' + (w ? ' weak' : '') + '"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="28" fill="none" stroke="#EAF0F1" stroke-width="7"/><circle class="grow" style="--d:' + d + '" cx="36" cy="36" r="28" fill="none" stroke="' + col + '" stroke-width="7" stroke-linecap="round" transform="rotate(-90 36 36)"/><g transform="translate(12 10)">' + (RICON[i] || '').replace(/C/g, col) + '</g></svg><span>' + esc(a[1]) + '</span><small>' + n(a[2]) + ' من ' + n(a[3]) + '</small></div>';
+    }).join('') + '</div>';
+  }
+  function vNext(label, text) { return text ? '<div class="next"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H7M12 6l-6 6 6 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>' + esc(label) + '</b><p>' + esc(text) + '</p></div></div>' : ''; }
+  function vHead(icon, title, sub) { return '<div class="sh"><div class="ic">' + icon + '</div><div><h2>' + esc(title) + '</h2><small>' + esc(sub) + '</small></div></div>'; }
+  function axName(v, key) { for (var i = 0; i < v.axes.length; i++) if (v.axes[i][0] === key) return v.axes[i][1]; return ''; }
+
+  function showViz(r, name) {
+    var mat = vz(r, 'career-readiness'), hol = vz(r, 'riasec'), soft = vz(r, 'soft-skills');
+    var code = hol.code.split('').filter(function (k) { return HC[k]; }).slice(0, 3);
+    var B = window.BawsalaPlus, DT = B && B.DATA, P = [];
+    P.push({ dark: 1, h: '<div class="k">بوصلة التخصص · وصلت إجاباتك إلى الموجّه ✓</div><h1>أحسنت يا ' + esc((name || '').split(' ')[0]) + '!</h1><div class="sub">هذه بوصلتك… رمز ميولك المهنية</div>' + vCompass(code) +
+      '<div class="code">' + code.map(function (k) { return '<div class="l" style="background:' + HC[k].c + '"><b>' + k + '</b><span>' + esc(hname(k)) + '</span></div>'; }).join('') + '</div>' +
+      '<div class="tip">صفحات قصيرة: جاهزيتك، وميولك، ومهاراتك، ثم مجالاتك وخطواتك القادمة</div>' });
+    var icM = '<svg width="24" height="24" viewBox="0 0 24 24"><rect x="3" y="14" width="4" height="7" rx="1" fill="#0DA9A6"/><rect x="10" y="9" width="4" height="12" rx="1" fill="#15445A"/><rect x="17" y="4" width="4" height="17" rx="1" fill="#05623C"/></svg>';
+    P.push({ h: vHead(icM, 'هل أنت جاهز لتختار؟', 'نضج القرار المهني') + '<div class="plate">' + vGauge(n(mat.score), n(mat.max) || 20) +
+      '<div class="center"><span class="pill" style="background:#F4ECDB;color:#7A5E22">' + esc(mat.band) + '</span></div>' +
+      '<div class="axes">' + mat.axes.map(function (a) { var w = a[0] === mat.weak, m = n(a[3]) || 4, dots = ''; for (var j = 0; j < m; j++) dots += '<i class="' + (j < n(a[2]) ? 'on' : '') + '"></i>'; return '<div class="ax' + (w ? ' w' : '') + '"><span>' + esc(a[1]) + '</span><div class="dots" aria-label="' + n(a[2]) + ' من ' + m + '">' + dots + '</div></div>'; }).join('') + '</div>' +
+      vNext(mat.weak ? 'خطوتك التالية: ' + axName(mat, mat.weak) : 'نصيحة لك', mat.tip) + '</div>' });
+    var icH = '<svg width="24" height="24" viewBox="0 0 24 24"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="none" stroke="#3E7CB1" stroke-width="2.5"/><circle cx="12" cy="12" r="3" fill="#0DA9A6"/></svg>';
+    var hsc = {}; hol.axes.forEach(function (a) { hsc[a[0]] = n(a[2]); });
+    P.push({ h: vHead(icH, 'إلى أين تميل؟', 'الميول المهنية · نموذج هولاند') + '<div class="plate"><div class="hexsm">' + vHex(hsc, code) + '</div>' +
+      '<div class="badges">' + code.map(function (k, i) { return '<div class="badge" style="background:' + HC[k].c + '"><span class="rk">' + (i + 1) + '</span><svg viewBox="0 0 48 48" aria-hidden="true">' + HC[k].i + '</svg><b>' + esc(hname(k)) + '</b><span>' + HC[k].d + '</span></div>'; }).join('') + '</div>' +
+      ((hol.examples || []).length ? '<p class="big">مجالات تناسب ميلك الأقوى</p><div class="chips">' + hol.examples.map(function (e) { return '<span class="chip">' + esc(e) + '</span>'; }).join('') + '</div>' : '') + '</div>' });
+    var icS = '<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="6" r="3.2" fill="#05623C"/><circle cx="5" cy="16" r="3.2" fill="#0DA9A6"/><circle cx="19" cy="16" r="3.2" fill="#15445A"/><path d="M12 9L5 13M12 9l7 4M8 16h8" stroke="#9FB8BE" stroke-width="1.6"/></svg>';
+    P.push({ h: vHead(icS, 'هل تملك أدواتك؟', 'المهارات الناعمة') + '<div class="plate"><div class="center"><span class="big" style="font-size:34px">' + n(soft.score) + '</span><span style="color:#5c686d"> / ' + (n(soft.max) || 20) + '</span>&nbsp; <span class="pill" style="background:#E4F2EA;color:#05623C">' + esc(soft.band) + '</span></div>' +
+      vRings(soft) + vNext(soft.weak ? 'ابدأ من هنا: ' + axName(soft, soft.weak) : 'نصيحة لك', soft.tip) + '</div>' });
+    if (DT && DT.holland && DT.fields) {
+      var used = {}, rows = [];
+      code.forEach(function (k) { var hf = DT.holland[k]; if (!hf) return; for (var i = 0; i < hf.fields.length; i++) if (!used[hf.fields[i]] && DT.fields[hf.fields[i]]) { used[hf.fields[i]] = 1; rows.push([k, DT.fields[hf.fields[i]]]); break; } });
+      if (rows.length) {
+        var icF = '<svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 4L2 9l10 5 10-5z" fill="#7A5BA6"/><path d="M6 11v5c3 2 9 2 12 0v-5" fill="none" stroke="#7A5BA6" stroke-width="2"/></svg>';
+        P.push({ h: vHead(icF, 'ماذا حدث لخريجي مجالاتك؟', 'خريجو البكالوريوس السعوديون الذكور ٢٠٢٣') + '<div class="plate">' +
+          rows.map(function (rw) { var f = rw[1]; return '<div class="fr"><div class="fh"><b>' + esc(f.name) + '</b><span class="pill" style="background:' + HC[rw[0]].c + ';color:#fff;font-size:12px">ميلك ' + esc(hname(rw[0])) + '</span></div><div class="fs">' +
+            '<div><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="#EAF0F1" stroke-width="5"/><circle class="grow" style="--d:' + (94.2 * n(f.emp) / 100).toFixed(1) + '" cx="18" cy="18" r="15" fill="none" stroke="#0DA9A6" stroke-width="5" stroke-linecap="round" transform="rotate(-90 18 18)"/></svg><b>' + n(f.emp) + '%</b><small>يعملون</small></div>' +
+            '<div><span class="ico" aria-hidden="true">﷼</span><b>' + esc(B.fmt(n(f.pay))) + '</b><small>أول راتب</small></div><div><span class="ico" aria-hidden="true">⏳</span><b>' + n(f.wait) + '</b><small>أشهر انتظار</small></div></div></div>'; }).join('') +
+          '<p class="hint2">أرقام خريجين سابقين، ولا تحدد مستقبلك. اختيار مجال تحبه وتتميّز فيه أهم من رقم واحد. المصدر: المرصد الوطني للعمل.</p></div>' });
+      }
+    }
+    var stp = DT && DT.steps ? (DT.steps[mat.band] || DT.steps['جاهزية متوسطة'] || []) : [];
+    var qual = null;
+    if (B) { var tmp = document.createElement('div'); tmp.innerHTML = B.doneHtml(r); Array.prototype.forEach.call(tmp.querySelectorAll('.card'), function (c) { if (/قيمة المؤهل/.test(c.textContent)) qual = c; }); }
+    var icN = '<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#05623C"/><path d="M7 12l3.5 3.5L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    P.push({ h: vHead(icN, 'خطواتك القادمة', 'قبل لقائك مع الموجّه الطلابي') + '<div class="plate">' +
+      (stp.length ? '<ol class="stp">' + stp.map(function (x, i) { return '<li><span>' + (i + 1) + '</span><p>' + esc(x) + '</p></li>'; }).join('') + '</ol>' : '') +
+      '<div class="note"><svg width="22" height="22" viewBox="0 0 24 24" style="flex:0 0 auto" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0DA9A6"/><path d="M12 7v6M12 16v.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><span>هذه نتائج استرشادية غير مقنّنة، وليست حكمًا نهائيًا عليك أو على تخصصك. سيناقشها معك الموجّه الطلابي في جلسة لتختار عن وعي.</span></div>' +
+      (qual ? '<details class="more"><summary>اعرف أكثر عن سوق العمل ›</summary>' + qual.outerHTML + '</details>' : '') +
+      '<button class="btn fin" id="rzfin">إنهاء</button></div>' });
+
+    var BG = ['#0F2A36', '#0DA9A6', '#E8875B', '#05623C', '#7A5BA6', '#15445A'];
+    var old = document.querySelector('.rz'); if (old) old.remove();
+    var box = document.createElement('div'); box.className = 'rz'; box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'نتيجتك');
+    box.innerHTML = P.map(function (p, i) { return '<section class="pg' + (p.dark ? ' dark' : '') + '" style="background:' + (p.dark ? 'radial-gradient(circle at 50% 35%,#1B5068 0%,#0F2A36 70%)' : BG[i % BG.length]) + '">' + (p.dark ? vShapes() : vDeco(i)) + '<div class="in">' + p.h + '</div></section>'; }).join('') +
+      '<div class="topbar">' + P.map(function (p, i) { return '<i data-d="' + i + '"></i>'; }).join('') + '</div>' +
+      '<nav class="pnav"><button class="pb" id="rzprev">السابق</button><span id="pc" aria-live="polite"></span><button class="pb nx" id="rznext">التالي</button></nav>';
+    document.body.appendChild(box); document.body.classList.add('rz-on');
+    var pages = box.querySelectorAll('.pg'), bars = box.querySelectorAll('.topbar i'), cur = 0;
+    function go(k) {
+      cur = Math.max(0, Math.min(pages.length - 1, k));
+      Array.prototype.forEach.call(pages, function (p, i) { p.classList.toggle('on', i === cur); p.classList.toggle('past', i < cur); p.setAttribute('aria-hidden', i === cur ? 'false' : 'true'); });
+      Array.prototype.forEach.call(bars, function (d, i) { d.className = i <= cur ? 'f' : ''; });
+      box.querySelector('#pc').textContent = (cur + 1) + ' من ' + pages.length;
+      box.querySelector('#rzprev').style.visibility = cur ? 'visible' : 'hidden';
+      box.querySelector('#rznext').style.visibility = cur < pages.length - 1 ? 'visible' : 'hidden';
+      pages[cur].scrollTop = 0;
+    }
+    box.querySelector('#rzprev').onclick = function () { go(cur - 1); };
+    box.querySelector('#rznext').onclick = function () { go(cur + 1); };
+    Array.prototype.forEach.call(bars, function (d) { d.onclick = function () { go(+d.getAttribute('data-d')); }; });
+    var x0 = null, y0 = 0;
+    box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    box.addEventListener('touchend', function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx > 0 ? 1 : -1)); x0 = null; });
+    box.querySelector('#rzfin').onclick = function () {
+      box.remove(); document.body.classList.remove('rz-on');
+      clearAll(); st = { step: 'code', code: '', name: '', grade: '', sec: '', q: 0, c: 0, answers: {}, err: '', busy: false }; render(); window.scrollTo(0, 0);
+    };
+    go(0);
+  }
+
   function checkCode() {
     var code = document.getElementById('code').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
     st.code = code;
@@ -530,7 +763,15 @@ window.TAMHEED_Q = { QUESTIONNAIRES: QUESTIONNAIRES, catByKey: catByKey, maxTota
       var tags = null;
       if (res.type === 'topN' && res.code) tags = res.code.split('').map(function (k) { var c = T.catByKey(q, k); return c ? c.name : k; });
       else if (res.band) tags = [res.band.label];
-      return { title: q.title.replace(/^استبانة\s*/, ''), tags: tags, text: text, code: res.type === 'topN' ? (res.code || '') : '' };
+      var viz = { id: q.id, max: T.maxTotal(q), axes: q.categories.map(function (c) { return [c.key, c.name, sc[c.key] || 0, c.items.length]; }) };
+      if (res.type === 'topN') { viz.code = res.code || ''; viz.text = text; var top = T.catByKey(q, viz.code[0]); viz.examples = top && top.examples ? top.examples.slice(0, 4) : []; }
+      else {
+        viz.score = res.total; viz.band = res.band ? res.band.label : '';
+        var weak = null, wr = 1;
+        q.categories.forEach(function (c) { var r = (sc[c.key] || 0) / c.items.length; if (r < wr) { wr = r; weak = c; } });
+        viz.weak = weak ? weak.key : ''; viz.tip = (weak && weak.studentText) || (res.band && res.band.studentText) || '';
+      }
+      return { title: q.title.replace(/^استبانة\s*/, ''), tags: tags, text: text, code: res.type === 'topN' ? (res.code || '') : '', viz: viz };
     });
   }
 
