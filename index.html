@@ -14082,6 +14082,7 @@ class Component extends DCLogic {
   // الرابط يحمل إعدادات السحابة والمفتاح العام فقط؛ المفتاح الخاص يبقى في بيانات الموجّه (ويُزامَن مشفّرًا بين أجهزته).
   BAWSALA_KEY = 'tamheed.bawsala.v1';
   BAWSALA_URL = 'https://tamheed-m.github.io/bawsala/';
+  BAWSALA_SHORT = 'https://tamheed-m.github.io/b';
 
   bawsalaState() {
     if (this._bw) return this._bw;
@@ -14148,10 +14149,24 @@ class Component extends DCLogic {
     return this.BAWSALA_URL + '#c=' + this.b64u(new TextEncoder().encode(JSON.stringify(cfg)));
   }
 
+  // الرابط القصير /b صفحة تحويل ثابتة: يُستعمل فقط إن كان هدفها مطابقًا تمامًا للرابط الحالي، وإلا فالرابط الطويل
+  bawsalaShareLink() {
+    const link = this.bawsalaLink();
+    if (link && this._bwShortTarget === undefined) {
+      this._bwShortTarget = '';
+      fetch(this.BAWSALA_SHORT + '/index.html', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').then(t => {
+        const m = t.match(/location\.replace\("([^"]+)"\)/);
+        this._bwShortTarget = m ? m[1] : '';
+        if (m) this.setState({ bwTick: (this.state.bwTick || 0) + 1 });
+      }).catch(() => {});
+    }
+    return link && this._bwShortTarget === link ? this.BAWSALA_SHORT : link;
+  }
+
   bawsalaMessage() {
     const school = String((this.state.exam && this.state.exam.school) || '').trim();
     return 'عزيزي الطالب' + (school ? ' في ' + school : '') + '،\nأجب عن استبانات «بوصلة التخصص» (نحو 10 دقائق) لتتعرف على ميولك ومهاراتك قبل اختيار تخصصك:\n' +
-      this.bawsalaLink() + '\nرمز المدرسة: ' + this.bawsalaState().code + '\nإجاباتك سرية ولا يطّلع عليها إلا الموجّه الطلابي.';
+      this.bawsalaShareLink() + '\nرمز المدرسة: ' + this.bawsalaState().code + '\nإجاباتك سرية ولا يطّلع عليها إلا الموجّه الطلابي.';
   }
 
   async bawsalaDecrypt(payload, privKey) {
@@ -14341,7 +14356,7 @@ class Component extends DCLogic {
           R('button', { type: 'button', 'data-bw-save': '1', disabled: !!u.busy, style: btn('#05623c', '#fff'), onClick: () => this.bawsalaSetCode(val) }, u.busy ? 'جارٍ الحفظ…' : 'حفظ الرمز وإنشاء الرابط'),
           b.code ? R('button', { type: 'button', style: btn('#fff', '#5c686d', '#d5d5d5'), onClick: () => this.bwUi({ editCode: false, codeInput: null }) }, 'إلغاء') : null)));
     } else {
-      const link = this.bawsalaLink();
+      const link = this.bawsalaShareLink();
       let qr = '';
       try { if (window.qrcode) { const q = window.qrcode(0, 'M'); q.addData(link); q.make(); qr = q.createSvgTag({ cellSize: 3, margin: 3, scalable: true }); } } catch (e) {}
       const copy = (text, tag) => { try { navigator.clipboard.writeText(text); } catch (e) {} this.bwUi({ copied: tag }); setTimeout(() => this.bwUi({ copied: '' }), 2200); };

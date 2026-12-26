@@ -21,10 +21,12 @@
       social:   { name: 'العلوم الاجتماعية والإعلام', emp: 73, pay: 5100, wait: 8.1, n: 2481 },
       science:  { name: 'العلوم الطبيعية والرياضيات والإحصاء', emp: 64, pay: 5000, wait: 7.7, n: 4660 },
       arts:     { name: 'الفنون والعلوم الإنسانية', emp: 64, pay: 4800, wait: 7.8, n: 9502 },
-      edu:      { name: 'التعليم', emp: 63, pay: 5000, wait: 7.3, n: 489 },
+      edu:      { name: 'التعليم', emp: 63, pay: 5000, wait: 7.3, n: 489, note: 'يجمع من توظّف في القطاعين الحكومي والخاص، ولا يفصل التقرير بينهما. ناقش التفاصيل مع موجّهك' },
       agri:     { name: 'الزراعة والبيطرة', emp: 93, pay: 5200, wait: 6.1, n: 156, small: true }
     },
     fieldsSource: 'المرصد الوطني للعمل، تقرير توظيف الخريجين في سوق العمل السعودي (2025): خريجو البكالوريوس السعوديون الذكور 2023 وتوظيفهم حتى 2024، دون القطاع العسكري.',
+
+    payNote: 'أول راتب: متوسط أجر أول وظيفة بعد التخرج في القطاعين الحكومي والخاص، دون القطاع العسكري',
 
     // ميول هولاند ← مجالات الدراسة القريبة (الأول هو الأقرب)
     holland: {
@@ -159,6 +161,7 @@
     var where = (DATA.eastern[key] || []).slice(0, 4);
     return '<div class="bp-fc"><div class="hd"><b>' + esc(f.name) + '</b>' + (why ? '<span class="bp-why">' + esc(why) + '</span>' : '') + '</div>' +
       '<div class="bp-st"><div><strong>' + num(f.emp + '%') + '</strong><span>يعملون</span></div><div><strong>' + num(fmt(f.pay)) + '</strong><span>أول راتب (ريال)</span></div><div><strong>' + num(f.wait) + '</strong><span>أشهر انتظار</span></div></div>' +
+      (f.note ? '<div class="bp-src">' + esc(f.note) + '</div>' : '') +
       (where.length ? '<div class="bp-where"><b>في الشرقية:</b> ' + where.map(esc).join('، ') + '</div>' : '') +
       (f.small ? '<div class="bp-src">عدد خريجي هذا المجال قليل، فخذ الأرقام بحذر.</div>' : '') + '</div>';
   }
@@ -217,4 +220,120 @@
   }
 
   window.BawsalaPlus = { DATA: DATA, esc: esc, num: num, fmt: fmt, bars: bars, fieldCard: fieldCard, injectCss: injectCss, doneHtml: doneHtml, header: header, readResult: readResult };
+})();
+
+/* ===== إضافة: زر «احفظ نتيجتي صورة» في آخر صفحة من نتيجة الطالب ===== */
+(function () {
+  'use strict';
+  var B = window.BawsalaPlus; if (!B || B.saveImage) return;
+  var D = B.DATA, info = { name: '', grade: '' }, last = null;
+  document.addEventListener('input', function (e) { if (e.target && e.target.id === 'name') info.name = e.target.value.replace(/\s+/g, ' ').trim(); }, true);
+  document.addEventListener('change', function (e) { if (e.target && e.target.id === 'grade') info.grade = e.target.value; if (e.target && e.target.id === 'name') info.name = e.target.value.replace(/\s+/g, ' ').trim(); }, true);
+  var orig = B.doneHtml; B.doneHtml = function (r) { last = r; return orig.apply(this, arguments); };
+
+  var HCOL = { R: '#3E7CB1', I: '#0DA9A6', A: '#7A5BA6', S: '#0E9F6E', E: '#C9A96B', C: '#15445A' };
+  var HDESC = { R: 'يحب العمل بيديه', I: 'يحب الفهم والتحليل', A: 'يحب الإبداع والتعبير', S: 'يحب مساعدة الناس', E: 'يحب القيادة والمبادرة', C: 'يحب التنظيم والدقة' };
+  function vizOf(r, id) { for (var i = 0; i < (r || []).length; i++) if (r[i] && r[i].viz && r[i].viz.id === id) return r[i].viz; return null; }
+
+  function saveImage(result, info) {
+    info = info || {};
+    var W = 1080, H = 1350, P = 56, FF = '"Thmanyah Sans", Tahoma, sans-serif';
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var c = cv.getContext('2d'); c.direction = 'rtl'; c.textBaseline = 'alphabetic';
+    function font(sz, b) { c.font = (b ? '700 ' : '400 ') + sz + 'px ' + FF; }
+    function rr(x, y, w, h, r, fill) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); c.fillStyle = fill; c.fill(); }
+    function txt(s, x, y, sz, col, b, al) { font(sz, b); c.fillStyle = col; c.textAlign = al || 'right'; c.fillText(s, x, y); }
+    function wrap(s, maxW, sz, b) { font(sz, b); var w = String(s).split(' '), lines = [], cur = ''; w.forEach(function (x) { var t = cur ? cur + ' ' + x : x; if (c.measureText(t).width > maxW && cur) { lines.push(cur); cur = x; } else cur = t; }); if (cur) lines.push(cur); return lines; }
+
+    var mat = vizOf(result, 'career-readiness') || {}, hol = vizOf(result, 'riasec') || {}, soft = vizOf(result, 'soft-skills') || {};
+    var code = String(hol.code || '').split('').filter(function (k) { return D.holland[k]; }).slice(0, 3);
+    if (!code.length) { var rd = B.readResult(result); code = rd.codes; }
+    var weak = ''; (mat.axes || []).forEach(function (a) { if (a[0] === mat.weak) weak = a[1]; });
+    var band = mat.band || '', steps = D.steps[band] || D.steps['جاهزية متوسطة'];
+    var used = {}, rows = [];
+    code.forEach(function (k) { var h = D.holland[k]; if (!h) return; for (var i = 0; i < h.fields.length; i++) if (!used[h.fields[i]]) { used[h.fields[i]] = 1; rows.push([k, D.fields[h.fields[i]]]); break; } });
+    var R = W - P, L = P, CW = W - 2 * P;
+
+    function draw(logo) {
+      c.fillStyle = '#EEF3F4'; c.fillRect(0, 0, W, H);
+      var dt = ''; try { dt = new Date().toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) {}
+      txt('بوصلة التخصص · نتيجتي', R, 78, 26, '#0DA9A6', 1);
+      txt(info.name || 'نتيجتي', R, 140, 52, '#15445A', 1);
+      txt([info.grade, info.school, dt].filter(Boolean).join(' · '), R, 186, 24, '#5C686D');
+      if (logo) { rr(L, 48, 184, 128, 22, '#FFFFFF'); var lh = 108, lw = Math.min(164, logo.width * lh / logo.height); c.drawImage(logo, L + (184 - lw) / 2, 58, lw, lh); }
+      var y = 216;
+      rr(L, y, CW, 228, 30, '#FFFFFF'); txt('ميولي المهنية الأقرب (هولاند)', R - 32, y + 50, 28, '#15445A', 1);
+      var gap = 18, cw = (CW - 64 - gap * 2) / 3;
+      code.forEach(function (k, i) { var x = R - 32 - (i + 1) * cw - i * gap; rr(x, y + 74, cw, 128, 22, HCOL[k] || '#15445A'); var cx = x + cw / 2;
+        c.direction = 'ltr'; txt(k, cx, y + 124, 46, '#FFFFFF', 1, 'center'); c.direction = 'rtl';
+        txt(D.holland[k].name, cx, y + 162, 28, '#FFFFFF', 1, 'center'); txt(HDESC[k] || '', cx, y + 190, 20, 'rgba(255,255,255,.9)', 0, 'center'); });
+      y += 228 + 20;
+      var hw = (CW - 20) / 2;
+      rr(R - hw, y, hw, 176, 30, '#FFFFFF'); txt('جاهزيتي لاختيار التخصص', R - 30, y + 48, 28, '#15445A', 1);
+      var pill = band + (mat.score != null ? ' · ' + mat.score + ' من ' + (mat.max || 20) : ''); font(26, 1); var pw = c.measureText(pill).width + 40;
+      rr(R - 30 - pw, y + 68, pw, 48, 24, '#F4ECDB'); txt(pill, R - 50, y + 101, 26, '#7A5E22', 1);
+      if (weak) { font(24); var lab = 'أبدأ بتقوية: '; txt(lab, R - 30, y + 152, 24, '#5C686D'); txt(weak, R - 30 - c.measureText(lab).width, y + 152, 24, '#B55A2E', 1); }
+      rr(L, y, hw, 176, 30, '#FFFFFF'); txt('مهاراتي الناعمة', L + hw - 30, y + 48, 28, '#15445A', 1);
+      var sp = soft.band || ''; font(26, 1); var sw = c.measureText(sp).width + 40;
+      if (sp) { rr(L + hw - 30 - sw, y + 68, sw, 48, 24, '#E4F2EA'); txt(sp, L + hw - 50, y + 101, 26, '#05623C', 1); }
+      txt('تُبنى بالتمرين، وأبدأ بأضعفها', L + hw - 30, y + 152, 24, '#5C686D');
+      y += 176 + 20;
+      if (rows.length) {
+        var fh = 70 + rows.length * 62; rr(L, y, CW, fh, 30, '#FFFFFF');
+        txt('مجالات قريبة من ميولي · ماذا حدث لخريجيها؟', R - 32, y + 50, 28, '#15445A', 1);
+        rows.forEach(function (rw, i) { var yy = y + 106 + i * 62, f = rw[1];
+          c.beginPath(); c.arc(R - 40, yy - 9, 8, 0, 2 * Math.PI); c.fillStyle = HCOL[rw[0]]; c.fill();
+          txt(f.name, R - 60, yy, 27, '#15445A', 1);
+          c.direction = 'ltr'; txt('أشهر انتظار', L + 32, yy, 23, '#5C686D', 0, 'left'); font(23); var a = c.measureText('أشهر انتظار ').width;
+          txt(String(f.wait), L + 32 + a, yy, 26, '#0B6E6C', 1, 'left'); font(26, 1); a += c.measureText(String(f.wait) + '    ').width;
+          txt('يعملون', L + 32 + a, yy, 23, '#5C686D', 0, 'left'); font(23); a += c.measureText('يعملون ').width;
+          txt(f.emp + '%', L + 32 + a, yy, 26, '#0B6E6C', 1, 'left'); c.direction = 'rtl';
+          if (i < rows.length - 1) { c.fillStyle = '#EEF3F4'; c.fillRect(L + 32, yy + 22, CW - 64, 2); } });
+        y += fh + 20;
+      }
+      var sl = steps.map(function (s) { return wrap(s, CW - 64 - 56, 24); }), shh = 70 + sl.reduce(function (n, l) { return n + l.length * 38 + 14; }, 0);
+      rr(L, y, CW, shh, 30, '#FFFFFF'); txt('خطواتي القادمة', R - 32, y + 50, 28, '#15445A', 1);
+      var yy2 = y + 96;
+      sl.forEach(function (lines, i) { c.beginPath(); c.arc(R - 52, yy2 - 9, 20, 0, 2 * Math.PI); c.fillStyle = '#05623C'; c.fill(); txt(String(i + 1), R - 52, yy2 - 1, 22, '#FFFFFF', 1, 'center');
+        lines.forEach(function (ln, j) { txt(ln, R - 86, yy2 + j * 38, 24, '#22333A'); }); yy2 += lines.length * 38 + 14; });
+      var foot = wrap('نتيجة استرشادية غير مقنّنة، وليست حكمًا نهائيًا. أرقام الخريجين من المرصد الوطني للعمل (خريجو 2023، الذكور، دون القطاع العسكري). أناقشها مع الموجّه الطلابي.', CW - 200, 20);
+      foot.forEach(function (ln, i) { txt(ln, R, H - 40 - (foot.length - 1 - i) * 32, 20, '#6A787D'); });
+      txt('منصة تمهيد', L, H - 40, 20, '#6A787D', 0, 'left');
+    }
+
+    function finish() {
+      return new Promise(function (res) { cv.toBlob(function (b) { res(b); }, 'image/png'); }).then(function (blob) {
+        var fname = 'بوصلة-التخصص-' + ((info.name || 'نتيجتي').split(' ')[0]) + '.png';
+        var file = null; try { file = new File([blob], fname, { type: 'image/png' }); } catch (e) {}
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          return navigator.share({ files: [file], title: 'نتيجتي في بوصلة التخصص' }).catch(function (e) { if (e && e.name === 'AbortError') return; dl(blob, fname); });
+        }
+        dl(blob, fname);
+      });
+    }
+    function dl(blob, fname) { var u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = fname; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 1500); }
+
+    var fontsReady = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('700 28px "Thmanyah Sans"'), document.fonts.load('400 24px "Thmanyah Sans"')]).catch(function () {}) : Promise.resolve();
+    var logoP = /الإمام محمد بن سعود/.test(info.school || '') ? new Promise(function (res) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { res(null); }; im.src = 'imam-logo.png'; }) : Promise.resolve(null);
+    return Promise.all([fontsReady, logoP]).then(function (a) { draw(a[1]); return finish(); });
+  }
+
+  B.saveImage = saveImage;
+  var css = document.createElement('style');
+  css.textContent = '.rz .sv{background:#0DA9A6;color:#fff;border:0;display:flex;align-items:center;justify-content:center;gap:8px}.rz .svh{font-size:12.5px;color:#5c686d;text-align:center;margin:-4px 0 2px;line-height:1.8}';
+  document.head.appendChild(css);
+  function inject() {
+    var fin = document.getElementById('rzfin'); if (!fin || document.getElementById('rzsave') || !last) return;
+    var b = document.createElement('button'); b.className = 'btn sv'; b.id = 'rzsave'; b.type = 'button';
+    b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>احفظ نتيجتي صورة';
+    var h = document.createElement('p'); h.className = 'svh'; h.textContent = 'صورة واحدة تلخّص نتيجتك، تريها أسرتك وتحضرها لجلستك مع الموجّه';
+    fin.parentNode.insertBefore(b, fin); fin.parentNode.insertBefore(h, fin);
+    b.onclick = function () {
+      if (b.disabled) return; var lbl = b.innerHTML; b.disabled = true; b.textContent = 'جارٍ تجهيز الصورة…';
+      var nm = info.name; if (!nm) { var h1 = document.querySelector('.rz .dark h1'); nm = h1 ? h1.textContent.replace(/^أحسنت يا\s*/, '').replace(/!$/, '') : ''; }
+      var sc = document.getElementById('school'); sc = sc ? sc.textContent : '';
+      saveImage(last, { name: nm, grade: info.grade, school: sc }).catch(function () { alert('تعذّر حفظ الصورة. صوّر الشاشة بدلًا منها.'); }).then(function () { b.disabled = false; b.innerHTML = lbl; });
+    };
+  }
+  new MutationObserver(inject).observe(document.body || document.documentElement, { childList: true, subtree: true });
 })();

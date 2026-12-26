@@ -371,7 +371,8 @@ body.rz-on{overflow:hidden}
         P.push({ h: vHead(icF, 'ماذا حدث لخريجي مجالاتك؟', 'خريجو البكالوريوس السعوديون الذكور ٢٠٢٣') + '<div class="plate">' +
           rows.map(function (rw) { var f = rw[1]; return '<div class="fr"><div class="fh"><b>' + esc(f.name) + '</b><span class="pill" style="background:' + HC[rw[0]].c + ';color:#fff;font-size:12px">ميلك ' + esc(hname(rw[0])) + '</span></div><div class="fs">' +
             '<div><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="#EAF0F1" stroke-width="5"/><circle class="grow" style="--d:' + (94.2 * n(f.emp) / 100).toFixed(1) + '" cx="18" cy="18" r="15" fill="none" stroke="#0DA9A6" stroke-width="5" stroke-linecap="round" transform="rotate(-90 18 18)"/></svg><b>' + n(f.emp) + '%</b><small>يعملون</small></div>' +
-            '<div><span class="ico" aria-hidden="true">﷼</span><b>' + esc(B.fmt(n(f.pay))) + '</b><small>أول راتب</small></div><div><span class="ico" aria-hidden="true">⏳</span><b>' + n(f.wait) + '</b><small>أشهر انتظار</small></div></div></div>'; }).join('') +
+            '<div><span class="ico" aria-hidden="true">﷼</span><b>' + esc(B.fmt(n(f.pay))) + '</b><small>أول راتب</small></div><div><span class="ico" aria-hidden="true">⏳</span><b>' + n(f.wait) + '</b><small>أشهر انتظار</small></div></div>' + (f.note ? '<p class="hint2">' + esc(f.note) + '</p>' : '') + '</div>'; }).join('') +
+          (DT.payNote ? '<p class="hint2">' + esc(DT.payNote) + '</p>' : '') +
           '<p class="hint2">أرقام خريجين سابقين، ولا تحدد مستقبلك. اختيار مجال تحبه وتتميّز فيه أهم من رقم واحد. المصدر: المرصد الوطني للعمل.</p></div>' });
       }
     }
