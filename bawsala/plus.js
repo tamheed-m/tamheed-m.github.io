@@ -302,14 +302,35 @@
     }
 
     function finish() {
-      return new Promise(function (res) { cv.toBlob(function (b) { res(b); }, 'image/png'); }).then(function (blob) {
-        var fname = 'بوصلة-التخصص-' + ((info.name || 'نتيجتي').split(' ')[0]) + '.png';
-        var file = null; try { file = new File([blob], fname, { type: 'image/png' }); } catch (e) {}
-        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-          return navigator.share({ files: [file], title: 'نتيجتي في بوصلة التخصص' }).catch(function (e) { if (e && e.name === 'AbortError') return; dl(blob, fname); });
-        }
-        dl(blob, fname);
+      var fname = 'بوصلة-التخصص-' + ((info.name || 'نتيجتي').split(' ')[0]) + '.png';
+      return new Promise(function (res) { cv.toBlob(function (b) { res(b); }, 'image/png'); }).then(function (blob) { preview(blob, cv.toDataURL('image/png'), fname); });
+    }
+    function preview(blob, url, fname) {
+      var ua = navigator.userAgent || '', ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/i.test(ua), mobile = ios || android;
+      var file = null; try { file = new File([blob], fname, { type: 'image/png' }); } catch (e) {}
+      var canShare = mobile && file && navigator.canShare && navigator.canShare({ files: [file] });
+      var hint = ios ? (canShare ? 'اضغط «حفظ أو مشاركة» ثم اختر «حفظ الصورة».' : 'اضغط مطولًا على الصورة ثم اختر «إضافة إلى الصور».')
+        : android ? 'اضغط مطولًا على الصورة ثم اختر «تنزيل الصورة»' + (canShare ? '، أو اضغط «حفظ أو مشاركة» لإرسالها لأهلك.' : '، أو اضغط «تنزيل الصورة».')
+        : 'اضغط «تنزيل الصورة» لحفظها في جهازك.';
+      var ov = document.createElement('div');
+      ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'صورة نتيجتك');
+      ov.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(15,42,54,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px 16px;direction:rtl;font-family:"Thmanyah Sans",Tahoma,sans-serif';
+      var bs = 'font:inherit;font-size:16px;font-weight:700;border:0;border-radius:99px;min-height:48px;padding:0 20px;cursor:pointer';
+      ov.innerHTML = '<b style="color:#fff;font-size:19px">صورة نتيجتك جاهزة</b>' +
+        '<img alt="صورة نتيجتك في بوصلة التخصص" style="max-width:min(92vw,460px);max-height:58vh;border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.35);background:#fff;-webkit-touch-callout:default">' +
+        '<p style="margin:0;color:#D7E8EA;font-size:14.5px;line-height:1.8;text-align:center;max-width:460px"></p>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">' +
+        (canShare ? '<button type="button" data-a="share" style="' + bs + ';background:#0DA9A6;color:#fff">حفظ أو مشاركة</button>' : '') +
+        '<button type="button" data-a="dl" style="' + bs + ';background:' + (canShare ? '#fff;color:#15445A' : '#0DA9A6;color:#fff') + '">تنزيل الصورة</button>' +
+        '<button type="button" data-a="x" style="' + bs + ';background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)">إغلاق</button></div>';
+      ov.querySelector('img').src = url; ov.querySelector('p').textContent = hint;
+      ov.addEventListener('click', function (e) {
+        var a = e.target && e.target.getAttribute && e.target.getAttribute('data-a');
+        if (a === 'share') navigator.share({ files: [file], title: 'نتيجتي في بوصلة التخصص' }).catch(function () {});
+        else if (a === 'dl') dl(blob, fname);
+        else if (a === 'x' || e.target === ov) ov.remove();
       });
+      document.body.appendChild(ov);
     }
     function dl(blob, fname) { var u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = fname; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 1500); }
 
