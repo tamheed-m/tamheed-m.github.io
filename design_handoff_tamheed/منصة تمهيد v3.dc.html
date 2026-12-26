@@ -241,8 +241,8 @@ input:focus,select:focus,textarea:focus{border-color:#69cee3;box-shadow:0 0 0 3p
           </sc-if>
         </div>
         <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 16px">
-          <div style="font-size:13.5px;font-weight:700;color:#fff;margin-bottom:3px">{{ user.name }}</div>
-          <div style="font-size:11.5px;color:rgba(255,255,255,.78);line-height:1.7">{{ user.role }}<br>{{ user.school }}</div>
+          <div style="font-size:13.5px;font-weight:700;color:#fff;margin-bottom:3px">التوجيه الطلابي</div>
+          <div style="font-size:11.5px;color:rgba(255,255,255,.78);line-height:1.7">{{ user.school }}</div>
         </div>
         <button onClick="{{ logout }}" style="background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:99px;min-height:44px;font-size:13px;font-weight:700;cursor:pointer;transition:var(--motion-hover)" style-hover="background:rgba(255,255,255,.12)">قفل المنصة والخروج</button>
       </div>
@@ -551,8 +551,7 @@ input:focus,select:focus,textarea:focus{border-color:#69cee3;box-shadow:0 0 0 3p
                   </div>
                   <div style="display:flex;justify-content:flex-start;padding-bottom:8px">
                     <div style="text-align:start;font-size:14px;line-height:2;color:#15445a">
-                      <div style="font-weight:700">{{ user.role }}</div>
-                      <div>{{ user.name }}</div>
+                      <div style="font-weight:700">التوجيه الطلابي</div>
                     </div>
                   </div>
                   </sc-if>
@@ -2305,7 +2304,7 @@ input:focus,select:focus,textarea:focus{border-color:#69cee3;box-shadow:0 0 0 3p
                   </div>
 
                   <div style="display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:700;color:#15445a;padding-top:14px;break-inside:avoid">
-                    <span>الموجّه الطلابي <span style="font-weight:400;color:#22333a;padding-inline-start:6px">{{ cpCounselor }}</span></span>
+                    <span>التوجيه الطلابي</span>
                     <span style="padding-inline-end:40px">مدير المدرسة <span style="font-weight:400;color:#22333a;padding-inline-start:6px">{{ principalName }}</span></span>
                   </div>
                 
@@ -2322,10 +2321,6 @@ input:focus,select:focus,textarea:focus{border-color:#69cee3;box-shadow:0 0 0 3p
             <div style="font-size:13.5px;line-height:1.9;color:#5c686d;padding-bottom:12px;border-bottom:1px solid #e8eaeb">اختر البرنامج، ثم حدّد حالة كل إجراء: نُفّذ أو جارٍ أو لم يُنفّذ. تُحفظ المتابعة على جهازك فتكملها طوال العام.</div>
 
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
-              <div style="display:flex;flex-direction:column;gap:7px">
-                <label style="font-size:13px;font-weight:700;color:#5c686d">اسم الموجّه الطلابي</label>
-                <input value="{{ fCounselor }}" onChange="{{ onFCounselor }}" placeholder="اكتب الاسم" style="background:#fff;border:1px solid #d5d5d5;border-radius:12px;padding:10px 12px;font-size:13.5px;font-family:inherit;color:#22333a" />
-              </div>
               <div style="display:flex;flex-direction:column;gap:7px">
                 <label style="font-size:13px;font-weight:700;color:#5c686d">الفصل الدراسي</label>
                 <div style="display:flex;gap:7px;flex-wrap:wrap">
@@ -2511,7 +2506,7 @@ input:focus,select:focus,textarea:focus{border-color:#69cee3;box-shadow:0 0 0 3p
                     <span style="font-size:19px;font-weight:700;color:#15445a;border-bottom:3px solid #0da9a6;padding:0 18px 3px">استمارة متابعة خطة الموجّه الطلابي</span>
                   </div>
                   <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;font-size:13px">
-                    <span><span style="font-weight:700;color:#15445a">الموجّه الطلابي</span> {{ fCounselorPrint }}</span>
+                    <span style="font-weight:700;color:#15445a">التوجيه الطلابي</span>
                     <span><span style="font-weight:700;color:#15445a">الفصل الدراسي</span> {{ fTermPrint }}</span>
                     <span><span style="font-weight:700;color:#15445a">نسبة التنفيذ</span> {{ fRatePrint }}</span>
                   </div>
@@ -2587,7 +2582,7 @@ input:focus,select:focus,textarea:focus{border-color:#69cee3;box-shadow:0 0 0 3p
                   </sc-if>
 
                   <div style="display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;color:#15445a;padding-top:14px;break-inside:avoid">
-                    <span>الموجّه الطلابي <span style="font-weight:400;color:#22333a;padding-inline-start:6px">{{ fCounselorPrint }}</span></span>
+                    <span>التوجيه الطلابي</span>
                     <span style="padding-inline-end:40px">مدير المدرسة <span style="font-weight:400;color:#22333a;padding-inline-start:6px">{{ principalName }}</span></span>
                   </div>
                 
@@ -4436,8 +4431,7 @@ class Component extends DCLogic {
           { t: 'heading', text: 'رابعًا: نتيجة المتابعة والتوصية' },
           { t: 'checks', k: 'result', label: 'نتيجة المتابعة', opts: ['انتظام الحضور', 'تحسن جزئي', 'استمرار الغياب', 'لم يحن موعد المتابعة'] },
           { t: 'checks', k: 'rec', label: 'التوصية', opts: ['إنهاء المتابعة عند تحقق الانتظام', 'استمرار الإرشاد والمتابعة', 'عرض الحالة على لجنة التوجيه الطلابي عند الحاجة'] },
-          { t: 'fields', items: [{ k: 'counselor', label: 'الموجه الطلابي', w: 1 }], hidden: true },
-          { t: 'para', text: 'الموجه الطلابي: {counselor}        التوقيع: ....................        التاريخ: ....................', bold: true, bottom: true },
+          { t: 'para', text: 'التوجيه الطلابي        التوقيع: ....................        التاريخ: ....................', bold: true, bottom: true },
           { t: 'note', text: 'ملاحظة: يُحدد فقط ما تحقق فعلًا من إجراءات؛ وتوثيق الحالة لا يغيّر إجراءات حسم المواظبة.' }
         ]
       }
@@ -4877,7 +4871,7 @@ class Component extends DCLogic {
       const fill = {
         name: st.name, grade: st.grade, cls: st.sec, gradeSec: [st.grade, st.sec].filter(Boolean).join(' / '), stage: 'الثانوية',
         gName: st.guardian, guardian: st.guardian, gMobile: st.phone, degree: deg, problem: c.problem, desc: c.problem,
-        days: p.days || '', counselor: (this.state.user && this.state.user.name) || ''
+        days: p.days || ''
       };
       const prev = data[fid] || {};
       const base = String(prev.name || '').trim() === st.name ? prev : {};
@@ -5173,9 +5167,9 @@ class Component extends DCLogic {
               R('td', { style: cell }, p.sensitive ? '' : (ss.note || '')));
           }))),
         R('div', { style: { marginTop: 'auto', paddingTop: 12, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, fontSize: 13.5 } },
-          ['الموجّه الطلابي', 'وكيل شؤون الطلبة'].map((r, i) => R('div', { key: i, style: { display: 'flex', flexDirection: 'column', gap: 10 } },
+          ['التوجيه الطلابي', 'وكيل شؤون الطلبة'].map((r, i) => R('div', { key: i, style: { display: 'flex', flexDirection: 'column', gap: 10 } },
             R('b', { style: { color: ink, textAlign: 'center' } }, r),
-            R('span', null, 'الاسم: ', i === 0 && s.user && s.user.name ? R('b', { style: { color: ink } }, s.user.name) : '…………………………'),
+            R('span', null, i === 0 ? '\u00a0' : 'الاسم: …………………………'),
             R('span', null, 'التوقيع: …………………………')))));
     }
     return {
@@ -6189,9 +6183,9 @@ class Component extends DCLogic {
       table(['البيان', 'العدد'], [['الحالات المفتوحة / المغلقة', d.open + ' / ' + d.closed], ['مهام الموجّه الطلابي المنفّذة', d.tasks],
         ['مواعيد المتابعة المنجزة', d.follows], ['توصيات لجنة التوجيه (المنفّذ / الكل)', d.recsDone + ' / ' + d.recs]]),
       R('div', { style: { marginTop: 'auto', paddingTop: 12, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, fontSize: 13.5 } },
-        ['الموجّه الطلابي', 'مدير المدرسة'].map((r, i) => R('div', { key: i, style: { display: 'flex', flexDirection: 'column', gap: 10 } },
+        ['التوجيه الطلابي', 'مدير المدرسة'].map((r, i) => R('div', { key: i, style: { display: 'flex', flexDirection: 'column', gap: 10 } },
           R('b', { style: { color: ink, textAlign: 'center' } }, r),
-          R('span', null, 'الاسم: ', i === 0 && s.user && s.user.name ? R('b', { style: { color: ink } }, s.user.name) : '…………………………'),
+          R('span', null, i === 0 ? '\u00a0' : 'الاسم: …………………………'),
           R('span', null, 'التوقيع: …………………………')))));
   }
 
@@ -6758,7 +6752,7 @@ class Component extends DCLogic {
       '',
       'شاكرين لكم تعاونكم مع المدرسة بما يحقق مصلحة ابنكم، راجين لكم دوام التوفيق ،،،',
       '',
-      'الموجّه الطلابي / ' + (u.name || '…………………'),
+      'التوجيه الطلابي',
       (u.school || '')
     ].filter(x => x !== undefined).join('\n');
   }
@@ -8208,7 +8202,7 @@ class Component extends DCLogic {
         t += '\n';
       });
       if (p.notes) t += 'ملاحظات\n' + p.notes + '\n';
-      t += '\nالموجه الطلابي: ' + this.state.user.name + '\nمدير المدرسة: ' + (p.principal || '—') + '\n';
+      t += '\nالتوجيه الطلابي\nمدير المدرسة: ' + (p.principal || '—') + '\n';
       return t;
     }
     if (this.state.section === 'exam') {
@@ -8239,8 +8233,7 @@ class Component extends DCLogic {
       b.lines.forEach((l, i) => { t += (o.numbered[b.heading] ? (i + 1) + '. ' : '') + l + '\n'; });
       t += '\n';
     });
-    const u = this.state.user || {};
-    return t + (u.role || '') + '\n' + (u.name || '') + '\n';
+    return t + 'التوجيه الطلابي\n';
   }
 
   fileName() {
