@@ -2758,7 +2758,7 @@ input:focus,select:focus,textarea:focus{border-color:#69cee3;box-shadow:0 0 0 3p
                       </span>
                       <span style="display:flex;gap:6px;align-items:center">
                         <sc-if value="{{ r.confirming }}" hint-placeholder-val="{{ false }}">
-                          <button onClick="{{ r.onDelete }}" style="background:#b0393b;color:#fff;border:none;border-radius:99px;padding:6px 12px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit">تأكيد الحذف</button>
+                          <button onClick="{{ r.onDelete }}" style="background:#b0393b;color:#fff;border:none;border-radius:99px;padding:6px 12px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit">{{ r.deleteLabel }}</button>
                           <button onClick="{{ r.onCancelDelete }}" style="background:transparent;border:none;color:#5c686d;font-size:11.5px;cursor:pointer;font-family:inherit">إلغاء</button>
                         </sc-if>
                         <sc-if value="{{ r.notConfirming }}" hint-placeholder-val="{{ true }}">
@@ -5848,6 +5848,47 @@ class Component extends DCLogic {
     } catch (e) { this.bwUi({ busy: false, msg: this.cloudErr(e.message) }); }
   }
 
+  // حذف طالب وصل رده من الرابط: من السحابة أولًا (كل تعبئاته بالاسم والفصل نفسيهما) ثم من السجل، وإلا أعاده الجلب التالي
+  async bawsalaDeleteStudent(rec) {
+    if (this._bwDeleting) return;
+    this._bwDeleting = rec.id;
+    const key = r => this.normName(r.name) + '|' + r.className, who = key(rec);
+    const refresh = () => this.setState({ bwTick: (this.state.bwTick || 0) + 1 });
+    let locked = false;
+    refresh();
+    try {
+      for (let i = 0; this._bwBusy && i < 100; i++) await new Promise(r => setTimeout(r, 200));
+      if (this._bwBusy) throw new Error('busy');
+      this._bwBusy = locked = true;
+      const b = this.bawsalaState();
+      if (this.cloudConnected()) {
+        const uid = this.cloudState().uid, all = (await this.cloudRoot('surveys/' + uid)) || {};
+        const mine = new Set((this.state.surveyRecords || []).filter(r => r.src === 'bawsala' && key(r) === who).map(r => r.id));
+        const priv = b.priv ? await crypto.subtle.importKey('jwk', b.priv, { name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveKey']) : null;
+        for (const code of Object.keys(all)) {
+          const patch = {};
+          for (const id of Object.keys(all[code] || {})) {
+            let hit = mine.has('bw-' + id + '-' + rec.questionnaireId);
+            if (!hit && priv) {
+              try {
+                const d = await this.bawsalaDecrypt(all[code][id], priv);
+                hit = key({ name: String(d.name || '').trim(), className: [d.grade, d.sec ? 'فصل ' + d.sec : ''].filter(Boolean).join(' — ') }) === who;
+              } catch (e) {}
+            }
+            if (hit) patch[id] = null;
+          }
+          if (Object.keys(patch).length) await this.cloudRoot('surveys/' + uid + '/' + code, 'PATCH', patch);
+        }
+      }
+      const left = (this.state.surveyRecords || []).filter(r => !(r.src === 'bawsala' && key(r) === who));
+      this.persistSurveys(left);
+      this.setBawsala({ count: new Set(left.filter(r => r.src === 'bawsala').map(key)).size });
+      this.setSurvey({ confirmDelete: null });
+    } catch (e) {
+      window.alert('لم يُحذف رد الطالب، ولم يتغير شيء في السجل. تأكد من الاتصال بالإنترنت ثم أعد المحاولة.');
+    } finally { if (locked) this._bwBusy = false; this._bwDeleting = null; refresh(); }
+  }
+
   async bawsalaClearCloud() {
     if (!window.confirm('حذف ردود الطلاب من السحابة؟ تبقى النتائج التي جُلبت محفوظة في منصتك. اجلب الردود أولًا حتى لا يضيع شيء.')) return;
     this.bwUi({ busy: true });
@@ -7944,7 +7985,11 @@ class Component extends DCLogic {
           confirming: sv.confirmDelete === r.id,
           onAskDelete: () => this.setSurvey({ confirmDelete: r.id }),
           onCancelDelete: () => this.setSurvey({ confirmDelete: null }),
-          onDelete: () => { this.persistSurveys(this.state.surveyRecords.filter(x => x.id !== r.id)); this.setSurvey({ confirmDelete: null }); },
+          deleteLabel: this._bwDeleting === r.id ? 'جارٍ الحذف…' : r.src === 'bawsala' ? 'حذف رد الطالب كاملًا' : 'تأكيد الحذف',
+          onDelete: () => {
+            if (r.src === 'bawsala') { this.bawsalaDeleteStudent(r); return; }
+            this.persistSurveys(this.state.surveyRecords.filter(x => x.id !== r.id)); this.setSurvey({ confirmDelete: null });
+          },
           hasNotes: !!(r.notes && r.notes.length),
           notes: this.liveNotes(m, def, r).map(n => this.noteVals(n))
         };
